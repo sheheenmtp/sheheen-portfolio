@@ -70,6 +70,27 @@ What Sheheen implemented:
 
 The XO GRID system is a business-process automation project, not an AI project.
 
+## Meta Lead Capture Automation for ERPNext
+Type: project · Period: Nov 2026 – present · Tags: n8n, Meta, WhatsApp Cloud API, Facebook Lead Ads, Messenger, Instagram, webhooks, Graph API, ERPNext, Frappe, PostgreSQL, Docker, Caddy, GitHub Actions, lead capture, CRM, workflow automation
+
+The Meta Lead Capture Automation is a client project in which Muhammed Sheheen M T P built the automation layer. It turns WhatsApp, Messenger and Instagram messages and Facebook and Instagram lead forms into Leads in ERPNext, using self-hosted n8n.
+
+The problem: copying enquiries from several Meta channels into ERPNext by hand is slow, misses some enquiries and creates duplicate Leads.
+
+What Sheheen built for the lead capture automation:
+- Ten n8n workflows: three webhook receivers, the lead processor, the ERPNext writer, a profile lookup, a retry sweeper, a daily health check, a daily digest email and an error handler
+- A store-first PostgreSQL inbox: each event's HMAC signature is checked and the event is saved before processing, and repeated deliveries are ignored
+- Phone validation in international E.164 format with libphonenumber-js; invalid numbers are flagged for review, never guessed
+- Duplicate matching by phone, email or channel ID; a returning person's message becomes a comment on their existing Lead, and values typed by sales are not overwritten
+- Automatic retries with increasing delays, and one alert email when an event fails five times
+- A production deploy kit with Docker, Caddy, GitHub Actions image builds, nightly database backups, and deploy and rollback scripts
+
+Testing: over 200 code checks, failure tests such as stopping ERPNext, and real messages from test accounts. In the end-to-end test on 29–30 November 2026, messages became Leads in 1.4 to 7 seconds.
+
+Current state (December 2026): built and tested in development, not yet in production. Meta's App Review is required before go-live for Instagram and Messenger messages from real customers. Instagram lead forms and click-to-chat ads still need confirming with a real ad. Voice calls, automatic replies and assigning Leads to salespeople are out of scope. The separate ERP team runs ERPNext itself.
+
+Stack: n8n (self-hosted), PostgreSQL, Meta Graph API, WhatsApp Cloud API, ERPNext REST API, JavaScript, Docker, Caddy, GitHub Actions.
+
 ## AI-Powered Job Search Automation System (active development)
 Type: project · Period: 2026 – present · Tags: n8n, PostgreSQL, pgvector, workflow automation, job search, data extraction, matching, active development
 

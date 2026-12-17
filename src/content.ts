@@ -111,6 +111,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'lead-capture',
+    title: 'Meta lead capture for ERPNext',
+    context: 'Client project, automation engineer',
+    summary:
+      'Turns WhatsApp, Messenger and Instagram messages and Meta lead forms into ERPNext Leads, using self-hosted n8n. Each event is signature-checked and saved in PostgreSQL before processing, so an enquiry survives an ERPNext outage and is retried later. A returning person is matched by phone, email or channel ID, and the new message is added to their existing Lead. In end-to-end tests, messages became Leads in 1.4 to 7 seconds. Built and tested in development; production go-live needs Meta’s App Review first.',
+    stack: ['n8n (self-hosted)', 'PostgreSQL', 'Meta Graph API', 'WhatsApp Cloud API', 'Webhooks', 'ERPNext REST API', 'JavaScript', 'Docker'],
+    links: [],
+    diagram: {
+      steps: [
+        { title: 'Meta webhooks', detail: 'WhatsApp, Messenger, Instagram, lead forms' },
+        { title: 'PostgreSQL inbox', detail: 'signature checked, stored first' },
+        { title: 'n8n processing', detail: 'fetch details, validate phone, find a match' },
+        { title: 'ERPNext Lead', detail: 'created, or added to the existing one' },
+      ],
+      note: 'failures retry on their own, and a daily email says “All green” or “Needs attention”',
+    },
+  },
+  {
     id: 'ai-tutor',
     title: 'AI Tutor platform',
     context: 'ICFOSS',

@@ -121,7 +121,7 @@ export function Projects() {
         </h2>
         <HandLine variant="underline" className="section__underline" />
         <p className="section__intro">
-          Three pages from the notebook in detail, then the rest of what I have built.
+          Four pages from the notebook in detail, then the rest of what I have built.
         </p>
       </div>
       <div className="work__spreads">
